@@ -8,6 +8,7 @@
       "versionNumber": "64.0.0.NEXT"
     }
   ],
+  "name": "dreamhouse-app",
   "namespace": "",
   "sourceApiVersion": "64.0",
   "packageAliases": {

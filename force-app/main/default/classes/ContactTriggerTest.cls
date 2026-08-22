@@ -52,6 +52,41 @@ private class ContactTriggerTest {
     }
 
     @IsTest
+    static void testVipProfileTaggingFromManager() {
+        Contact manager = new Contact(
+          FirstName = 'Alice',
+          LastName = 'Smith',
+          Phone = '555-0199',
+          Email = 'alice@example.com',
+          MailingCity = 'Boston',
+          Description = 'Existing note'
+        );
+        insert manager;
+
+        Contact reportee = new Contact(
+          FirstName = 'Bob',
+          LastName = 'Crusher',
+          ReportsToId = manager.Id
+        );
+
+
+        Test.startTest();
+        insert reportee;
+        Test.stopTest();
+
+        Contact insertedCon = [
+          SELECT Description
+          FROM Contact
+          WHERE Id = :reportee.Id
+        ];
+
+        Assert.isTrue(
+          insertedCon.Description.contains('[VIP Client - Complete Profile]'),
+          'Expected VIP tag in description'
+        );
+    }
+
+    @IsTest
     static void testAfterUpdateCreatesVerificationTask() {
         Contact con = new Contact(
             FirstName = 'Bob',

@@ -4,6 +4,7 @@ public with sharing class ContactTriggerHandler extends TriggerHandler {
             (List<Contact>) newRecords
         );
         ContactService.tagVipProfiles((List<Contact>) newRecords);
+        ContactService.tagVipProfilesFromReporterContact((List<Contact>) newRecords);
     }
 
     override protected void beforeUpdate(
@@ -14,6 +15,9 @@ public with sharing class ContactTriggerHandler extends TriggerHandler {
             (List<Contact>) updatedRecordsMap.values()
         );
         ContactService.tagVipProfiles(
+            (List<Contact>) updatedRecordsMap.values()
+        );
+        ContactService.tagVipProfilesFromReporterContact(
             (List<Contact>) updatedRecordsMap.values()
         );
     }

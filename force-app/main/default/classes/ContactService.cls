@@ -32,13 +32,42 @@ public with sharing class ContactService {
             Boolean hasAddress = String.isNotBlank(con.MailingCity);
 
             if (hasPhone && hasEmail && hasAddress) {
-                if (con.Description == null) {
-                    con.Description = VIP_TAG;
-                } else if (!con.Description.contains(VIP_TAG)) {
-                    con.Description = VIP_TAG + ' ' + con.Description;
-                }
+                setVipValues(con);
             }
         }
+    }
+
+    private static void setVipValues(Contact con) {
+        if (con.Description == null) {
+            con.Description = VIP_TAG;
+        } else if (!con.Description.contains(VIP_TAG)) {
+            con.Description = VIP_TAG + ' ' + con.Description;
+        }
+    }
+
+
+    public static void tagVipProfilesFromReporterContact(List<Contact> contacts) {
+        Set<Id> managerIds = new Set<Id>();
+        List<Contact> reportees = new List<Contact>();
+        for (Contact contact : contacts) {
+            if (contact.ReportsToId != null) {
+                managerIds.add(contact.ReportsToId);
+                reportees.add(contact);
+            }
+        }
+
+        if (managerIds.isEmpty()) {
+            return;
+        }
+
+        Map<Id, Contact> managers = new Map<Id, Contact>([SELECT Id, Description FROM Contact WHERE Id IN :managerIds]);
+        for (Contact contact : reportees) {
+            Contact manager = managers.get(contact.ReportsToId);
+            if (manager != null && String.isNotBlank(manager.Description) && manager.Description.contains(VIP_TAG)) {
+                setVipValues(contact);
+            }
+        }
+
     }
 
     public static void createVerificationTasksOnInfoChange(

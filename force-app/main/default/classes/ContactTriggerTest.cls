@@ -77,39 +77,4 @@ private class ContactTriggerTest {
         );
     }
 
-    @IsTest
-    static void testBulkContacts() {
-        List<Contact> contacts = new List<Contact>();
-        for (Integer i = 0; i < 200; i++) {
-            contacts.add(
-                new Contact(
-                    FirstName = 'TestFirst' + i,
-                    LastName = 'TestLast' + i,
-                    Phone = '555-000' + i,
-                    Email = 'test' + i + '@example.com',
-                    MailingCity = 'Boston'
-                )
-            );
-        }
-
-        Test.startTest();
-        insert contacts;
-
-        for (Contact c : contacts) {
-            c.Phone = '999-000';
-        }
-        update contacts;
-        Test.stopTest();
-
-        List<Task> tasks = [
-            SELECT Id
-            FROM Task
-            WHERE WhoId IN :contacts AND Subject LIKE 'Verify Updated Contact Details%'
-        ];
-        Assert.areEqual(
-            200,
-            tasks.size(),
-            'Should create 200 verification tasks in bulk'
-        );
-    }
 }

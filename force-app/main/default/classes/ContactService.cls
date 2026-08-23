@@ -1,49 +1,13 @@
 public with sharing class ContactService {
-    private static final String DEFAULT_LEAD_SOURCE = 'Dreamhouse App';
-    private static final String VIP_TAG = '[VIP Client - Complete Profile]';
 
     public static void setDefaultLeadSourceAndSanitize(List<Contact> contacts) {
-        if (contacts == null) {
-            return;
-        }
-        for (Contact con : contacts) {
-            if (String.isBlank(con.LeadSource)) {
-                con.LeadSource = DEFAULT_LEAD_SOURCE;
-            }
-            if (con.FirstName != null) {
-                con.FirstName = con.FirstName.trim();
-            }
-            if (con.LastName != null) {
-                con.LastName = con.LastName.trim();
-            }
-            if (con.Phone != null) {
-                con.Phone = con.Phone.replaceAll('\\s+', ' ').trim();
-            }
-        }
+        PersonDataService.setDefaultLeadSourceAndSanitize(contacts);
     }
 
     public static void tagVipProfiles(List<Contact> contacts) {
-        if (contacts == null) {
-            return;
-        }
-        for (Contact con : contacts) {
-            Boolean hasPhone = String.isNotBlank(con.Phone);
-            Boolean hasEmail = String.isNotBlank(con.Email);
-            Boolean hasAddress = String.isNotBlank(con.MailingCity);
-
-            if (hasPhone && hasEmail && hasAddress) {
-                setVipValues(con);
-            }
-        }
+        PersonDataService.tagVipProfiles(contacts);
     }
 
-    private static void setVipValues(Contact con) {
-        if (con.Description == null) {
-            con.Description = VIP_TAG;
-        } else if (!con.Description.contains(VIP_TAG)) {
-            con.Description = VIP_TAG + ' ' + con.Description;
-        }
-    }
 
 
     public static void tagVipProfilesFromReporterContact(List<Contact> contacts) {
@@ -63,8 +27,8 @@ public with sharing class ContactService {
         Map<Id, Contact> managers = new Map<Id, Contact>([SELECT Id, Description FROM Contact WHERE Id IN :managerIds]);
         for (Contact contact : reportees) {
             Contact manager = managers.get(contact.ReportsToId);
-            if (manager != null && String.isNotBlank(manager.Description) && manager.Description.contains(VIP_TAG)) {
-                setVipValues(contact);
+            if (manager != null && String.isNotBlank(manager.Description) && manager.Description.contains(PersonDataService.VIP_TAG)) {
+                PersonDataService.setVipDescription(contact);
             }
         }
 

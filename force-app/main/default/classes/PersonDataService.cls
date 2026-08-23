@@ -87,6 +87,17 @@ public with sharing class PersonDataService {
         }
     }
 
+    public static void setVipDescription(SObject record, SObject recordToCheckIfVip) {
+        if (record == null || recordToCheckIfVip == null) {
+            return;
+        }
+
+        String description = (String) getFieldValueSafely(recordToCheckIfVip, 'Description');
+        if (description.contains(VIP_TAG)) {
+            setVipDescription(record);
+        }
+    }
+
     private static void sanitizeField(SObject record, SObjectField field) {
         String val = (String) record.get(field);
         if (val != null) {

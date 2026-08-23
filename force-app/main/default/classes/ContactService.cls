@@ -27,9 +27,7 @@ public with sharing class ContactService {
         Map<Id, Contact> managers = new Map<Id, Contact>([SELECT Id, Description FROM Contact WHERE Id IN :managerIds]);
         for (Contact contact : reportees) {
             Contact manager = managers.get(contact.ReportsToId);
-            if (manager != null && String.isNotBlank(manager.Description) && manager.Description.contains(PersonDataService.VIP_TAG)) {
-                PersonDataService.setVipDescription(contact);
-            }
+            PersonDataService.setVipDescription(contact, manager);
         }
 
     }

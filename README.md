@@ -1,3 +1,42 @@
+# Complete Example Repository TODO readme not completed
+
+A ready-to-use, pre-configured Salesforce DX repository built for developers, QA engineers, and tool authors who need an ad-hoc org setup to test **Salesforce CLI plugins, CI/CD pipelines, packages, or custom features** without spending hours scaffolding metadata from scratch.
+
+Built on top of Salesforce's official **Dreamhouse LWC** sample app (currently the most comprehensive official reference repository), this project extends it with core declarative automations, a lightweight Apex Trigger Framework, runtime automation switches, and automated test suites (both Apex Unit Tests and declarative Flow Tests).
+
+---
+
+## What's Included
+
+Beyond the base Dreamhouse LWC components, this repository provides working examples of:
+* **Declarative Automations:** Record-Triggered Flows (`Contact_After_Save_Followup`), Validation Rules (`CantCreateAdamSmasherInArasaka`), and legacy Workflow Rules (`Contact.workflow`).
+* **Declarative Flow Tests (`FlowTest`):** Metadata-based Flow test definitions backed by an Apex `@TestSetup` data source (`ContactFlowDataTest`).
+* **Apex Trigger Framework:** Lightweight virtual `TriggerHandler` architecture by [James Simone](https://www.jamessimone.net/) with context routing.
+* **Runtime Automation Control (`AutomationControl`):** Fluent API backed by a Hierarchy Custom Setting (`RunAutomations__c`) to toggle Flows, Triggers, Validation Rules, and Workflow Rules in-memory (0 DML) or persisted in the database.
+* **Security & Compliance Metadata:** Example Permission Set (`exampleRepository`), Permission Set Group (`exampleRepositoryPSG`), List Views, and field-level compliance/sensitivity classification (`Contact.Birthdate`).
+
+---
+
+## Architectural Decisions
+
+1. **Presence of Workflow Rules, Absence of Process Builders**
+   Both Workflow Rules and Process Builders are legacy automations and should not be used for new development. However, Workflow Rules alter the Salesforce **Order of Execution** and can trigger recursive saves in edge cases. They are intentionally included here to help test how plugins and features behave under those conditions. Process Builders, on the other hand, do not introduce unique Order of Execution behavior—they are simply slow—and were omitted.
+
+2. **Hierarchy Custom Setting (`RunAutomations__c`) over Custom Metadata**
+   A Hierarchy Custom Setting is used as the master bypass switch instead of Custom Metadata Types because:
+   * It natively supports **Org, Profile, and User** level overrides.
+   * It can be toggled in Apex tests or anonymous CLI scripts via standard DML (`AutomationControl`) without requiring a Metadata API deployment.
+   * It avoids accidental state overwrites during subsequent metadata deployments.
+
+3. **Explicit Database Persistence in `AutomationControl`**
+   `AutomationControl` modifies settings in static transaction memory by default (ideal for fast, zero-DML Apex unit tests) and requires an explicit `.updateInDatabase()` or `.upsertInDatabase()` call when declarative engines (Flows, Validation Rules, Workflow Rules) need to evaluate the change. Using `updateInDatabase()` intentionally throws a `DmlException` if no Custom Setting record exists yet, encouraging explicit test setup.
+
+4. **Dedicated Apex Tests for Declarative Automations (`ContactDeclarativeAutomationsTest`)**
+   Writing Apex unit tests solely to verify Validation Rules or Workflow Rules is generally discouraged in production orgs. Here, they serve as executable documentation for `AutomationControl` and act as a baseline sanity check for CLI plugins or tools that interact with or bypass metadata.
+
+---
+
+
 # Dreamhouse Lightning Web Components Sample Application
 
 [![CI Workflow](https://github.com/trailheadapps/dreamhouse-lwc/workflows/CI/badge.svg)](https://github.com/trailheadapps/dreamhouse-lwc/actions?query=workflow%3ACI) [![Packaging Workflow](https://github.com/trailheadapps/dreamhouse-lwc/workflows/Packaging/badge.svg)](https://github.com/trailheadapps/dreamhouse-lwc/actions?query=workflow%3APackaging) [![codecov](https://codecov.io/gh/trailheadapps/dreamhouse-lwc/branch/main/graph/badge.svg)](https://codecov.io/gh/trailheadapps/dreamhouse-lwc)

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowTest xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flowApiName>Contact_After_Save_Followup</flowApiName>
+    <flowTestDataSources>
+        <apexClass>ContactFlowDataTest</apexClass>
+        <dataSourceType>ApexClass</dataSourceType>
+    </flowTestDataSources>
+    <isolatedObjectExternalKeys>
+        <keyFields>
+            <fieldName>Name</fieldName>
+        </keyFields>
+        <objectType>Account</objectType>
+    </isolatedObjectExternalKeys>
+    <isolatedObjectExternalKeys>
+        <keyFields>
+            <fieldName>LastName</fieldName>
+        </keyFields>
+        <objectType>Contact</objectType>
+    </isolatedObjectExternalKeys>
+    <label>Create Task on Account when Inactive</label>
+    <testPoints>
+        <elementApiName>Start</elementApiName>
+        <isUseMockOutput>false</isUseMockOutput>
+        <parameters>
+            <leftValueReference>$Record</leftValueReference>
+            <type>InputTriggeringRecordInitial</type>
+            <value>
+                <jsonValue>{&quot;fields&quot;:{&quot;LastName&quot;:&quot;Inactive Acc without Task&quot;},&quot;attributes&quot;:{&quot;type&quot;:&quot;Contact&quot;}}</jsonValue>
+            </value>
+        </parameters>
+    </testPoints>
+    <testPoints>
+        <assertions>
+            <conditions>
+                <leftValueReference>Create_Initial_Consultation_Task_for_Inactive_Account</leftValueReference>
+                <operator>WasVisited</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+        </assertions>
+        <assertions>
+            <conditions>
+                <leftValueReference>Create_Initial_Consultation_Task_for_Inactive_Account</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+        </assertions>
+        <elementApiName>Finish</elementApiName>
+        <isUseMockOutput>false</isUseMockOutput>
+    </testPoints>
+    <testType>WithAssertion</testType>
+</FlowTest>

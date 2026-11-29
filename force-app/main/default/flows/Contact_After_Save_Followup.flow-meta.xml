@@ -48,47 +48,6 @@
     </actionCalls>
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <assignments>
-        <name>deb</name>
-        <label>deb</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>vD</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>Create_Initial_Consultation_Task_for_Inactive_Account</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>vD</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>1 - -- </stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>vD</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>Get_Tasks.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>vD</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>2 - -- </stringValue>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>vD</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>$Record.Account.Name</elementReference>
-            </value>
-        </assignmentItems>
-    </assignments>
     <decisions>
         <description>Checks whether Flows are globally disabled via the RunAutomations__c Custom Setting.</description>
         <name>Are_Flows_Disabled</name>
@@ -151,12 +110,12 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Tasks</targetReference>
+                <targetReference>Create_Initial_Consultation_Task_for_Inactive_Account</targetReference>
             </connector>
             <label>Account is not Active</label>
         </rules>
     </decisions>
-    <description>Creates an initial consultation follow-up task when a new Contact is created in DreamHouse. Version with Debug</description>
+    <description>Creates an initial consultation follow-up task when a new Contact is created in DreamHouse.</description>
     <environments>Default</environments>
     <formulas>
         <name>FormulaDueDate</name>
@@ -194,9 +153,6 @@
         <label>Create Initial Consultation Task for Inactive Account</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <connector>
-            <targetReference>deb</targetReference>
-        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>WhatId</field>
@@ -261,27 +217,6 @@
         <operationZeroMatchingRecords>AddRecord</operationZeroMatchingRecords>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
-    <recordLookups>
-        <name>Get_Tasks</name>
-        <label>Get Tasks</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Create_Initial_Consultation_Task_for_Inactive_Account</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>WhatId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.AccountId</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Task</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -292,13 +227,6 @@
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <triggerOrder>10</triggerOrder>
-    <variables>
-        <name>vD</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
 </Flow>

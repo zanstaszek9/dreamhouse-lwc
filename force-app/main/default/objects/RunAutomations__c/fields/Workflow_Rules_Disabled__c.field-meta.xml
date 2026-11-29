@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Workflow_Rules_Disabled__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Disables all Workflow Rules. Workflow Rules are legacy automations, avoid creating new ones and consider Flows instead.</description>
+    <label>Workflow Rules Disabled</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

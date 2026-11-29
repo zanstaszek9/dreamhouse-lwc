@@ -1,3 +1,8 @@
+/**
+ * @description Lightweight Trigger Handler from James Simone's blog
+ * @author {@link [James Simone](https://www.jamessimone.net/)}
+ * @see <a href="https://www.jamessimone.net/blog/joys-of-apex/lightweight-trigger-handler/">Blog Post</a>
+ */
 public virtual class TriggerHandler {
     @TestVisible
     private static TriggerOperation triggerContext;

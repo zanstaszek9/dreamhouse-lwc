@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Triggers_Lead_Disabled__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Disables the Lead Triggers.</description>
+    <label>Triggers Lead Disabled</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

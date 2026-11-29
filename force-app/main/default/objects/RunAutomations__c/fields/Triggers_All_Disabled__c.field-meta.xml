@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Triggers_All_Disabled__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Disables all Apex Triggers.</description>
+    <inlineHelpText>Disables all Apex Triggers.</inlineHelpText>
+    <label>Triggers All Disabled</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

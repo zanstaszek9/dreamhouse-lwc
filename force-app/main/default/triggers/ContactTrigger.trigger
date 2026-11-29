@@ -4,5 +4,9 @@ trigger ContactTrigger on Contact (
     after insert,
     after update
 ) {
+    if (AutomationControl.setting.Triggers_All_Disabled__c == true
+      || AutomationControl.setting.Triggers_Contact_Disabled__c == true) {
+        return;
+    }
     new ContactTriggerHandler().execute();
 }

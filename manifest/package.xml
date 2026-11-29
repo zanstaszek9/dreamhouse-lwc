@@ -42,6 +42,10 @@
         <name>CustomField</name>
     </types>
     <types>
+        <members>CustomLabels</members>
+        <name>CustomLabels</name>
+    </types>
+    <types>
         <members>Account</members>
         <members>Contact</members>
         <members>Property__c</members>

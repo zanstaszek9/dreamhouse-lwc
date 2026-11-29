@@ -6,7 +6,7 @@ global class ContactFlowDataTest {
 
     @TestSetup
     public static void testSetup() {
-        final String taskSubject = 'Initial Consultation with Client';
+        final String taskSubject = Label.TaskSubjectContactNewClient;
 
         List<Account> accounts = new List<Account>();
         accounts.add(new Account(Name = 'Inactive without Task', Active__c = 'No'));

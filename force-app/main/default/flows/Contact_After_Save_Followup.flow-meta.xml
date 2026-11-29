@@ -11,8 +11,8 @@
         <inputParameters>
             <name>Subject</name>
             <value>
+                <elementReference>$Label.TaskSubjectContactNewClient</elementReference>
                 <inputConfiguratorMode>Resource</inputConfiguratorMode>
-                <stringValue>Initial Consultation with Client</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -165,7 +165,7 @@
             <field>Subject</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Initial Consultation with Client</stringValue>
+                <elementReference>$Label.TaskSubjectContactNewClient</elementReference>
             </value>
         </filters>
         <filters>
@@ -202,7 +202,7 @@
         <inputAssignments>
             <field>Subject</field>
             <value>
-                <stringValue>Initial Consultation with Client</stringValue>
+                <elementReference>$Label.TaskSubjectContactNewClient</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>

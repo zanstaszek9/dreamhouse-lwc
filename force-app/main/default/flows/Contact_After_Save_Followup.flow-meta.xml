@@ -1,11 +1,172 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>64.0</apiVersion>
-    <description>Creates an initial consultation follow-up task when a new Contact is created in DreamHouse</description>
+    <actionCalls>
+        <name>Create_Initial_Consultation_Task</name>
+        <label>Create Initial Consultation Task</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>NewTask</actionName>
+        <actionType>quickAction</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>Subject</name>
+            <value>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+                <stringValue>Initial Consultation with Client</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ActivityDate</name>
+            <value>
+                <elementReference>FormulaDueDate</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>WhoId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>OwnerId</name>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Status</name>
+            <value>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>NewTask</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>deb</name>
+        <label>deb</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vD</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Create_Initial_Consultation_Task_for_Inactive_Account</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vD</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>1 - -- </stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vD</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Get_Tasks.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vD</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>2 - -- </stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vD</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$Record.Account.Name</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>Checks whether Flows are globally disabled via the RunAutomations__c Custom Setting.</description>
+        <name>Are_Flows_Disabled</name>
+        <label>Are Flows Disabled?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Should_create_Follow_up_Task</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Flows Enabled</defaultConnectorLabel>
+        <rules>
+            <name>Flows_Disabled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.RunAutomations__c.Flows_Disabled__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Flows Disabled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Should_create_Follow_up_Task</name>
+        <label>Should create Follow-up Task?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Email_or_Phone_filled</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Email</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.MobilePhone</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Initial_Consultation_Task</targetReference>
+            </connector>
+            <label>Email or Phone filled</label>
+        </rules>
+        <rules>
+            <name>Account_is_not_Active</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Active__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>No</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Tasks</targetReference>
+            </connector>
+            <label>Account is not Active</label>
+        </rules>
+    </decisions>
+    <description>Creates an initial consultation follow-up task when a new Contact is created in DreamHouse. Version with Debug</description>
+    <environments>Default</environments>
     <formulas>
         <name>FormulaDueDate</name>
         <dataType>Date</dataType>
         <expression>{!$Flow.CurrentDate} + 2</expression>
+    </formulas>
+    <formulas>
+        <name>FormulaDueDateForInactiveAccounts</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + 60</expression>
     </formulas>
     <interviewLabel>Contact - After Save Follow-up {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contact - After Save Follow-up</label>
@@ -29,14 +190,39 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
-        <name>Create_Initial_Consultation_Task</name>
-        <label>Create Initial Consultation Task</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
+        <name>Create_Initial_Consultation_Task_for_Inactive_Account</name>
+        <label>Create Initial Consultation Task for Inactive Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>deb</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Initial Consultation with Client</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
         <inputAssignments>
             <field>ActivityDate</field>
             <value>
-                <elementReference>FormulaDueDate</elementReference>
+                <elementReference>FormulaDueDateForInactiveAccounts</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -64,23 +250,55 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>WhoId</field>
+            <field>WhatId</field>
             <value>
-                <elementReference>$Record.Id</elementReference>
+                <elementReference>$Record.AccountId</elementReference>
             </value>
         </inputAssignments>
         <object>Task</object>
-        <storeOutputAutomatically>false</storeOutputAutomatically>
+        <operationMultMatchingRecords>None</operationMultMatchingRecords>
+        <operationOneMatchingRecord>None</operationOneMatchingRecord>
+        <operationZeroMatchingRecords>AddRecord</operationZeroMatchingRecords>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+    <recordLookups>
+        <name>Get_Tasks</name>
+        <label>Get Tasks</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Initial_Consultation_Task_for_Inactive_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>WhatId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
-        <locationX>50</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Create_Initial_Consultation_Task</targetReference>
+            <targetReference>Are_Flows_Disabled</targetReference>
         </connector>
         <object>Contact</object>
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
+    <triggerOrder>10</triggerOrder>
+    <variables>
+        <name>vD</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
 </Flow>

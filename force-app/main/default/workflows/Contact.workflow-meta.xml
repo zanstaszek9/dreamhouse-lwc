@@ -18,9 +18,12 @@
             <type>FieldUpdate</type>
         </actions>
         <active>true</active>
-        <description
-        >Sets default Department on Contact creation when blank</description>
-        <formula>ISBLANK(Department)</formula>
+        <description>Sets default Department on Contact creation when blank</description>
+        <formula>
+            AND(!$Setup.RunAutomations__c.Workflow_Rules_Disabled__c,
+                ISBLANK(Department)
+            )
+        </formula>
         <triggerType>onCreateOnly</triggerType>
     </rules>
 </Workflow>

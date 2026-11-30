@@ -7,6 +7,9 @@
         <locationY>0</locationY>
         <actionName>NewTask</actionName>
         <actionType>quickAction</actionType>
+        <connector>
+            <targetReference>END_ELEMENT_5</targetReference>
+        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>Subject</name>
@@ -48,6 +51,157 @@
     </actionCalls>
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Create_Client_s_Address_Aquiration_Task</name>
+        <label>Create Client&apos;s Address Aquiration Task</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Acquire client&apos;s address</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Acquire client&apos;s address</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.ActivityDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FormulaDueDateAddress</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.Priority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>High</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.WhoId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.CallType</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Outbound</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskAddressToCreate.TaskSubtype</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Call</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskToCreateScheduledPath</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>TaskAddressToCreate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>PackageTaskStatus</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Waiting on someone else</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Prepare_Birthday_Package_Task</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Create_Prepare_Birthday_Package_Task</name>
+        <label>Create Prepare Birthday Package Task</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>TaskPackageToCreate.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Prepare and Send Birthday Package</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskPackageToCreate.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Prepare and send birthday package</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskPackageToCreate.ActivityDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FormulaDueDatePackage</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskPackageToCreate.Priority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Normal</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskPackageToCreate.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PackageTaskStatus</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskPackageToCreate.WhoId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskPackageToCreate.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>TaskToCreateScheduledPath</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>TaskPackageToCreate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Tasks</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <description>Checks whether Flows are globally disabled via the RunAutomations__c Custom Setting.</description>
         <name>Are_Flows_Disabled</name>
@@ -68,7 +222,114 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
+            <connector>
+                <targetReference>END_ELEMENT_6</targetReference>
+            </connector>
             <label>Flows Disabled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether Flows are globally disabled via the RunAutomations__c Custom Setting.</description>
+        <name>Are_Flows_Disabled_Scheduled01</name>
+        <label>Are Flows Disabled?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Is_Contact_eligible_for_Birthday_Package</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Flows Enabled</defaultConnectorLabel>
+        <rules>
+            <name>Flows_Disabled_Scheduled01</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.RunAutomations__c.Flows_Disabled__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>END_ELEMENT_9</targetReference>
+            </connector>
+            <label>Flows Disabled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Contact_address_complete</name>
+        <label>Is Contact address complete?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Create_Prepare_Birthday_Package_Task</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Address complete</defaultConnectorLabel>
+        <rules>
+            <name>Address_parts_missing</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.MailingStreet</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.MailingCity</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.MailingState</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.MailingPostalCode</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Client_s_Address_Aquiration_Task</targetReference>
+            </connector>
+            <label>Address parts missing</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Contact_eligible_for_Birthday_Package</name>
+        <label>Is Contact eligible for Birthday Package?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_10</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Employed_at_Active_Partner</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Active__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Rating</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hot</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Contact_address_complete</targetReference>
+            </connector>
+            <label>Employed at Active Partner?</label>
         </rules>
     </decisions>
     <decisions>
@@ -76,6 +337,9 @@
         <label>Should create Follow-up Task?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_7</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>Email_or_Phone_filled</name>
@@ -115,7 +379,42 @@
             <label>Account is not Active</label>
         </rules>
     </decisions>
-    <description>Creates an initial consultation follow-up task when a new Contact is created in DreamHouse.</description>
+    <description>Creates an initial consultation follow-up task when a new Contact is created in DreamHouse. Added Birthday Marketing Package path.</description>
+    <ends>
+        <name>END_ELEMENT_10</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_3</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_5</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_6</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_7</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_8</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_9</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
     <environments>Default</environments>
     <formulas>
         <name>FormulaDueDate</name>
@@ -123,9 +422,19 @@
         <expression>{!$Flow.CurrentDate} + 2</expression>
     </formulas>
     <formulas>
+        <name>FormulaDueDateAddress</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + 7</expression>
+    </formulas>
+    <formulas>
         <name>FormulaDueDateForInactiveAccounts</name>
         <dataType>Date</dataType>
         <expression>{!$Flow.CurrentDate} + 60</expression>
+    </formulas>
+    <formulas>
+        <name>FormulaDueDatePackage</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + 25</expression>
     </formulas>
     <interviewLabel>Contact - After Save Follow-up {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contact - After Save Follow-up</label>
@@ -153,6 +462,9 @@
         <label>Create Initial Consultation Task for Inactive Account</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_8</targetReference>
+        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>WhatId</field>
@@ -217,6 +529,16 @@
         <operationZeroMatchingRecords>AddRecord</operationZeroMatchingRecords>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+    <recordCreates>
+        <name>Create_Tasks</name>
+        <label>Create Tasks</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_3</targetReference>
+        </connector>
+        <inputReference>TaskToCreateScheduledPath</inputReference>
+    </recordCreates>
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -225,8 +547,53 @@
         </connector>
         <object>Contact</object>
         <recordTriggerType>Create</recordTriggerType>
+        <scheduledPaths>
+            <name>Birthday_Marketing_Package</name>
+            <connector>
+                <targetReference>Are_Flows_Disabled_Scheduled01</targetReference>
+            </connector>
+            <label>Birthday Marketing Package</label>
+            <offsetNumber>-1</offsetNumber>
+            <offsetUnit>Months</offsetUnit>
+            <recordField>Birthdate</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
     <triggerOrder>10</triggerOrder>
+    <variables>
+        <name>PackageTaskStatus</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Not Started</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>TaskAddressToCreate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Task</objectType>
+    </variables>
+    <variables>
+        <name>TaskPackageToCreate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Task</objectType>
+    </variables>
+    <variables>
+        <name>TaskToCreateScheduledPath</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Task</objectType>
+    </variables>
 </Flow>

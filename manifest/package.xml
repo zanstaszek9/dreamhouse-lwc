@@ -55,6 +55,7 @@
     </types>
     <types>
         <members>Contact_After_Save_Followup</members>
+        <members>Contact_After_Save_Followup_Scheduled</members>
         <name>Flow</name>
     </types>
     <types>

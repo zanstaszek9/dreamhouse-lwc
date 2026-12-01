@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FlowTest xmlns="http://soap.sforce.com/2006/04/metadata">
     <description>Scheduled Path 01 - Test for Birthday Package</description>
-    <flowApiName>Contact_After_Save_Followup</flowApiName>
+    <flowApiName>Contact_After_Save_Followup_Scheduled</flowApiName>
     <flowTestDataSources>
         <apexClass>ContactFlowDataTest</apexClass>
         <dataSourceType>ApexClass</dataSourceType>

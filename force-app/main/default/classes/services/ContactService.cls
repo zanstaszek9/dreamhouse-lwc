@@ -68,31 +68,5 @@ public with sharing class ContactService {
             insert tasksToCreate;
         }
     }
-/*
-
-    public static void assignOpportunity(Opportunity opportunity) {
-        if (opportunity.Amount > 50000) {
-            opportunity.OwnerId = getCeoId();
-        }
-        else if (opportunity.Amount > 10000) {
-            opportunity.OwnerId = getManagerId();
-        }
-        else {
-            opportunity.OwnerId = UserInfo.getUserId();
-        }
-    }
-
-    @IsTest
-    static void shouldAssignToCEO() {
-        Opportunity opportunityToAssign = new Opportunity(Amount = 60000);
-
-        Test.startTest();
-            assignOpportunity(opportunityToAssign);
-        Test.stopTest();
-
-        Assert.areEqual(getCeoId(), opportunityToAssign.OwnerId);
-    }
-*/
-
 
 }

@@ -20,6 +20,7 @@
         <members>PersonDataService</members>
         <members>PersonDataServiceTest</members>
         <members>PropertyController</members>
+        <members>PropertyFlowDataTest</members>
         <members>PropertyService</members>
         <members>PropertyTriggerHandler</members>
         <members>PropertyTriggerTest</members>
@@ -56,11 +57,20 @@
     <types>
         <members>Contact_After_Save_Followup</members>
         <members>Contact_After_Save_Followup_Scheduled</members>
+        <members>Property_Before_Save</members>
         <name>Flow</name>
     </types>
     <types>
         <members>*</members>
         <name>FlowTest</name>
+    </types>
+    <types>
+        <members>Rating</members>
+        <name>GlobalValueSet</name>
+    </types>
+    <types>
+        <members>Property__c-Property Layout</members>
+        <name>Layout</name>
     </types>
     <types>
         <members>dreamhouse</members>

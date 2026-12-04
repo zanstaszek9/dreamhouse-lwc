@@ -148,7 +148,7 @@
         <description>Uses Queue ID if not null, defaults to current&apos;s Record Owner.</description>
         <name>formIOwnerIdToAssign</name>
         <dataType>String</dataType>
-        <expression>NULLVALUE({!varQueueToAssign.Id}, {!$Record.OwnerId})</expression>
+        <expression>BLANKVALUE({!varQueueToAssign.Id}, BLANKVALUE({!$Record.OwnerId}, {!$User.Id}))</expression>
     </formulas>
     <interviewLabel>Property Before Save {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Property Before Save</label>

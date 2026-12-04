@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used in Record Trigger Flow to assign Property ownership</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Hot Clients</name>
+    <queueSobject>
+        <sobjectType>Property__c</sobjectType>
+    </queueSobject>
+</Queue>

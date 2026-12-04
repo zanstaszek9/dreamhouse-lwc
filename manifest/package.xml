@@ -82,6 +82,11 @@
         <name>PermissionSetGroup</name>
     </types>
     <types>
+        <members>Hot_Clients</members>
+        <members>Nourishment</members>
+        <name>Queue</name>
+    </types>
+    <types>
         <members>Contact</members>
         <name>Workflow</name>
     </types>

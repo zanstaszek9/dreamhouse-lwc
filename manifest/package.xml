@@ -11,6 +11,7 @@
         <members>ContactTriggerTest</members>
         <members>FileUtilities</members>
         <members>FileUtilitiesTest</members>
+        <members>FlowDataTestsAutomation</members>
         <members>GeocodingService</members>
         <members>GeocodingServiceTest</members>
         <members>LeadService</members>

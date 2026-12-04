@@ -13,10 +13,15 @@ public with sharing class AutomationControl {
     private set;
   }
 
+  private final static AutomationControl current = new AutomationControl();
   private AutomationControl() {}
 
   public static AutomationControl current() {
-    return new AutomationControl();
+    return current;
+  }
+
+  public static void resetCache() {
+    setting = null;
   }
 
   // Flows

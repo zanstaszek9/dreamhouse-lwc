@@ -6,6 +6,7 @@ global class ContactFlowDataTest {
 
     @TestSetup
     public static void testSetup() {
+        FlowDataTestsAutomation.disable();
         final String taskSubject = Label.TaskSubjectContactNewClient;
 
         List<Account> accounts = new List<Account>();
@@ -39,14 +40,9 @@ global class ContactFlowDataTest {
         recordsToInsert.add(task);
         recordsToInsert.addAll(contacts);
 
-
         insert as system recordsToInsert;
 
-        // During TestSetup, tested Flow is Active and creates Task, breaking the path we want to test.
-        // Deactivating with Custom Settings does not work properly (AutomationControl.current().disableFlows().upsertInDatabase()), it break the tests for some reason:
-        // When Custom Setting is set and FlowTest run alone, it passes, but Fails when run with other tests at once.
-        // Therefore, deletion of Task must run, to prepare the records.
-        delete as system [SELECT Id FROM Task WHERE Subject = :taskSubject AND Id != :task.Id WITH SYSTEM_MODE];
+        FlowDataTestsAutomation.enable();
     }
 
     @IsTest

@@ -13,6 +13,9 @@
     </isolatedObjectExternalKeys>
     <isolatedObjectExternalKeys>
         <keyFields>
+            <fieldName>FirstName</fieldName>
+        </keyFields>
+        <keyFields>
             <fieldName>LastName</fieldName>
         </keyFields>
         <objectType>Contact</objectType>
@@ -25,7 +28,7 @@
             <leftValueReference>$Record</leftValueReference>
             <type>InputTriggeringRecordInitial</type>
             <value>
-                <jsonValue>{&quot;fields&quot;:{&quot;LastName&quot;:&quot;Inactive Acc without Task&quot;},&quot;attributes&quot;:{&quot;type&quot;:&quot;Contact&quot;}}</jsonValue>
+                <jsonValue>{&quot;fields&quot;:{&quot;FirstName&quot;:&quot;No Task&quot;,&quot;LastName&quot;:&quot;Inactive Acc without Task&quot;},&quot;attributes&quot;:{&quot;type&quot;:&quot;Contact&quot;}}</jsonValue>
             </value>
         </parameters>
     </testPoints>
